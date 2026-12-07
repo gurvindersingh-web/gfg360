@@ -1,21 +1,19 @@
 package _dsa;
 
-// 121 best time to buy and sell the stock
-public class Array {
+import java.util.*;
+import java.util.stream.*;
+
+class Array {
     public static void main(String[] args) {
-        int[] arr = { 1, 2, 3, 4, 5 };
-        int max= arr[0];
-        int min = arr[0];
-        for (int i = 0; i < arr.length; i++) {
-            if (arr[i] > max){
-                max = arr[i];
-            }
-            if(arr[i]<min){
-                min = arr[i];
-            }
+        List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
 
-        }
-System.out.println(min + " " + max);
+        List<Integer> result = numbers.stream()
+                .filter(n -> n % 2 == 0)
+                .map(n -> n * 5)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+        System.out.println(result);
+
     }
-
 }
